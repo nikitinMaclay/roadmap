@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бэкенд с нуля — персональный план</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E7E9F0;
+    --card:#FCFCFE;
+    --ink:#14172A;
+    --muted:#5B6180;
+    --accent:#2E3BE0;
+    --amber:#B87407;
+    --line:rgba(20,23,42,.13);
+    --display:"Space Grotesk","Trebuchet MS",sans-serif;
+    --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:740px;margin:0 auto;padding:28px 20px 64px}
+
+  /* ---------- header ---------- */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(38px,11vw,62px);
+    line-height:.96;
+    letter-spacing:-.03em;
+    margin:14px 0 0;
+  }
+  h1 em{
+    font-style:normal;
+    display:block;
+    color:var(--accent);
+  }
+  .lede{
+    margin:18px 0 0;
+    font-size:17px;
+    color:var(--muted);
+    max-width:46ch;
+  }
+
+  /* ---------- spec table ---------- */
+  .spec{
+    margin:30px 0 0;
+    border-top:1px solid var(--line);
+    font-family:var(--mono);
+    font-size:13px;
+  }
+  .spec div{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    padding:9px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .spec dt{color:var(--muted)}
+  .spec dd{margin:0;font-weight:500;text-align:right}
+
+  /* ---------- sections ---------- */
+  section{margin-top:52px}
+  h2{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:24px;
+    letter-spacing:-.01em;
+    margin:0 0 14px;
+  }
+  p{margin:0 0 14px}
+  a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+  strong{font-weight:600}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:20px;
+  }
+
+  /* ---------- reading list ---------- */
+  .read{list-style:none;margin:0;padding:0}
+  .read li{
+    padding:14px 0;
+    border-top:1px solid var(--line);
+  }
+  .read li:last-child{border-bottom:1px solid var(--line)}
+  .read a{font-family:var(--mono);font-weight:500;font-size:14px;word-break:break-all}
+  .read span{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+
+  /* ---------- migrations (signature) ---------- */
+  .steps{position:relative;margin:0;padding:0 0 0 30px;list-style:none}
+  .steps::before{
+    content:"";
+    position:absolute;left:5px;top:8px;bottom:8px;
+    width:1px;background:var(--line);
+  }
+  .step{position:relative;margin-bottom:14px}
+  .step::before{
+    content:"";
+    position:absolute;left:-29px;top:9px;
+    width:11px;height:11px;border-radius:50%;
+    background:var(--paper);
+    border:1.5px solid var(--muted);
+    transition:background .18s ease,border-color .18s ease;
+  }
+  .step.done::before{background:var(--accent);border-color:var(--accent)}
+
+  .step-head{
+    width:100%;
+    display:flex;align-items:baseline;gap:10px;
+    background:none;border:0;padding:0 0 8px;
+    font-family:var(--mono);font-size:13px;font-weight:500;
+    color:var(--ink);text-align:left;cursor:pointer;
+  }
+  .step-head .id{color:var(--accent)}
+  .step.done .step-head{color:var(--muted);text-decoration:line-through}
+  .step-head .when{
+    margin-left:auto;
+    font-size:11px;color:var(--muted);
+    text-decoration:none;display:inline-block;
+    letter-spacing:.04em;flex-shrink:0;
+  }
+
+  .step h3{
+    font-family:var(--display);
+    font-size:19px;font-weight:700;margin:0 0 8px;letter-spacing:-.01em;
+  }
+  .step ul{margin:0;padding-left:18px;color:var(--ink)}
+  .step li{margin-bottom:4px}
+  .out{
+    margin:14px 0 0;padding-top:12px;
+    border-top:1px dashed var(--line);
+    font-size:14px;color:var(--muted);
+  }
+  .out b{
+    font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--amber);
+    display:block;margin-bottom:2px;
+  }
+
+  /* ---------- rule ---------- */
+  .rule{
+    margin-top:52px;
+    border-left:3px solid var(--amber);
+    padding:4px 0 4px 18px;
+  }
+  .rule p:last-child{margin-bottom:0}
+
+  footer{
+    margin-top:56px;padding-top:18px;
+    border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Персональный план · август 2026</p>
+    <h1>Бэкенд<em>с нуля</em></h1>
+    <p class="lede">Дорога от первой строчки кода до оффера джуна. Шесть шагов, которые выполняются строго по порядку.</p>
+
+    <dl class="spec">
+      <div><dt>Направление</dt><dd>Backend / веб-разработка</dd></div>
+      <div><dt>Язык</dt><dd>Python + Django или FastAPI</dd></div>
+      <div><dt>Темп</dt><dd>10–20 часов в неделю</dd></div>
+      <div><dt>Срок</dt><dd>8–10 месяцев</dd></div>
+      <div><dt>Математика</dt><dd>Почти не нужна</dd></div>
+    </dl>
+  </header>
+
+  <section>
+    <h2>Почему именно бэкенд</h2>
+    <p>Логика и системы «под капотом» — это буквально описание профессии. Бэкендер строит серверную часть: обработку запросов, бизнес-правила, базы данных, авторизацию, API. Пользователь этого не видит, но без этого не работает ничего.</p>
+    <p>Про математику: в вебе она почти не встречается. Нужна аккуратность мышления, а не формулы. Алгоритмы понадобятся — но на базовом уровне и в основном для собеседований.</p>
+    <p><strong>Про выбор языка.</strong> Python — самый мягкий вход и большое русскоязычное комьюнити. Java со Spring даёт больше вакансий, но учится дольше. Go проще как язык, но джунов на нём берут реже.</p>
+  </section>
+
+  <section>
+    <h2>Что почитать в первую неделю</h2>
+    <ul class="read">
+      <li>
+        <a href="https://roadmap.sh/backend-beginner">roadmap.sh/backend-beginner</a>
+        <span>Урезанная карта только с необходимым минимумом. Начни отсюда.</span>
+      </li>
+      <li>
+        <a href="https://roadmap.sh/backend">roadmap.sh/backend</a>
+        <span>Полная интерактивная карта: кликаешь на узел — читаешь, что это и зачем. Там сознательно избыточно, учить всё не нужно.</span>
+      </li>
+      <li>
+        <a href="https://roadmap.sh/backend/projects">roadmap.sh/backend/projects</a>
+        <span>Готовые идеи пет-проектов, разбитые по уровням сложности.</span>
+      </li>
+      <li>
+        <a href="https://cs50.harvard.edu/python/">CS50P — Introduction to Programming with Python</a>
+        <span>Бесплатный гарвардский курс с субтитрами. Лучшее начало, если нужен один источник вместо десяти.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Шесть шагов</h2>
+    <p style="color:var(--muted);font-size:15px">Нажми на заголовок шага, чтобы отметить его пройденным.</p>
+
+    <ol class="steps">
+
+      <li class="step card">
+        <button class="step-head" type="button"><span class="id">001</span> python_basics <span class="when">мес. 1–2</span></button>
+        <h3>Язык и инструменты</h3>
+        <ul>
+          <li>Синтаксис, типы, функции, ООП</li>
+          <li>Работа с файлами, исключения, модули</li>
+          <li>Git: коммиты, ветки, пуш на GitHub</li>
+          <li>Терминал Linux: 20 базовых команд</li>
+        </ul>
+        <p class="out"><b>Результат</b>Три маленьких скрипта, написанных руками, а не скопированных.</p>
+      </li>
+
+      <li class="step card">
+        <button class="step-head" type="button"><span class="id">002</span> how_web_works <span class="when">мес. 3</span></button>
+        <h3>Как устроен интернет</h3>
+        <ul>
+          <li>HTTP: методы, заголовки, статус-коды</li>
+          <li>Клиент — сервер, что такое REST</li>
+          <li>JSON, DNS, чуть-чуть про TLS</li>
+        </ul>
+        <p class="out"><b>Результат</b>Ты понимаешь модель целиком и можешь объяснить её вслух. Зубрить здесь нечего.</p>
+      </li>
+
+      <li class="step card">
+        <button class="step-head" type="button"><span class="id">003</span> databases_sql <span class="when">мес. 4</span></button>
+        <h3>Базы данных и SQL</h3>
+        <ul>
+          <li>PostgreSQL: установка, psql, типы данных</li>
+          <li>SELECT, JOIN, GROUP BY, подзапросы</li>
+          <li>Индексы, нормализация, транзакции</li>
+        </ul>
+        <p class="out"><b>Результат</b>SQL спрашивают на каждом собеседовании джуна. Этот месяц окупается сильнее остальных.</p>
+      </li>
+
+      <li class="step card">
+        <button class="step-head" type="button"><span class="id">004</span> framework <span class="when">мес. 5–6</span></button>
+        <h3>Фреймворк и первый API</h3>
+        <ul>
+          <li>Django или FastAPI — выбери один</li>
+          <li>ORM, миграции, модели данных</li>
+          <li>Регистрация и авторизация через JWT</li>
+          <li>Полный CRUD и валидация входных данных</li>
+        </ul>
+        <p class="out"><b>Результат</b>Работающий REST API, который можно потыкать через Postman.</p>
+      </li>
+
+      <li class="step card">
+        <button class="step-head" type="button"><span class="id">005</span> pet_projects <span class="when">мес. 7–8</span></button>
+        <h3>Пет-проекты · самый важный шаг</h3>
+        <ul>
+          <li>Два-три проекта на GitHub с внятным README</li>
+          <li>Не todo-лист: API для блога, трекер расходов с аналитикой, телеграм-бот с базой</li>
+          <li>Тесты через pytest — хотя бы на ключевую логику</li>
+        </ul>
+        <p class="out"><b>Результат</b>То, о чём тебя будут спрашивать на собеседовании. Резюме без этого не работает.</p>
+      </li>
+
+      <li class="step card">
+        <button class="step-head" type="button"><span class="id">006</span> ship_and_apply <span class="when">мес. 9</span></button>
+        <h3>Обвязка и поиск работы</h3>
+        <ul>
+          <li>Docker на базовом уровне, деплой на VPS</li>
+          <li>CI через GitHub Actions — минимально</li>
+          <li>Резюме, 100+ откликов, разбор типовых вопросов джуна</li>
+        </ul>
+        <p class="out"><b>Результат</b>Оффер. На отклики закладывай 2–3 месяца, это нормально.</p>
+      </li>
+
+    </ol>
+  </section>
+
+  <div class="rule">
+    <h2>Одно правило</h2>
+    <p>Не сиди в теории дольше двух недель подряд. Учить → сразу писать код → возвращаться к теории. Именно на этом сыпется большинство новичков: они проходят четвёртый курс подряд и всё ещё не могут начать проект с пустого файла.</p>
+  </div>
+
+  <footer>
+    <span>Backend · Python</span>
+    <span>8–10 месяцев</span>
+  </footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('.step-head').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btn.closest('.step').classList.toggle('done');
+    });
+  });
+</script>
+</body>
+</html>
